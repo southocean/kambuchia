@@ -119,11 +119,6 @@
     // other events, newest first; only when there is more than one
     $('#events').hidden = EVENTS.length < 2;
     $('#events').innerHTML = EVENTS.map(e => `<button data-ev="${esc(e.id)}" aria-pressed="${e === EV}">${esc(e.title)}<small>${esc(new Date(e.date + 'T12:00:00').toLocaleDateString('en-GB', { day: 'numeric', month: 'short' }))}</small></button>`).join('');
-    // the gallery tab is there when there are more photos than the cover
-    const more = EV.photos.length > 1;
-    document.querySelector('.tabs [data-tab=pics]').hidden = !more;
-    $('#panel-pics').classList.toggle('none', !more);
-    document.querySelector('.tabs').style.setProperty('--n', more ? 3 : 2);
   }
   $('#faces').addEventListener('click', e => { const b = e.target.closest('.face'); if (b) openPay({ to: b.dataset.to }); });
 
@@ -136,12 +131,14 @@
   function renderCover() {
     const ps = EV.photos, many = ps.length > 1;
     cTrack.innerHTML = ps.map((g, i) => `<button class="cover-slide" data-i="${i}" aria-label="${esc(g.alt || EV.title)}${many ? ` (${i + 1} of ${ps.length})` : ''}">
-      <img src="${esc(g.video ? g.poster : g.src)}" alt="" draggable="false"${i ? ' loading="lazy"' : ''}>${g.video ? '<span class="play" aria-hidden="true">▶</span>' : ''}</button>`).join('');
+      <img src="${esc(g.video ? g.poster : g.src)}" alt="" draggable="false"${i ? ' loading="lazy"' : ''}${g.focus ? ` data-focus="${g.focus.join(',')}"` : ''}>${g.video ? '<span class="play" aria-hidden="true">▶</span>' : ''}</button>`).join('');
     cDots.innerHTML = many ? ps.map((_, i) => `<button data-i="${i}" aria-label="Photo ${i + 1}"></button>`).join('') : '';
     cDots.hidden = !many; $('#coverBox').classList.toggle('many', many);
     cTrack.scrollLeft = 0; cSync();
     const first = cTrack.querySelector('img');
-    first.onload = () => { $('#coverBox').style.aspectRatio = String(Math.max(4 / 3, Math.min(first.naturalWidth / first.naturalHeight, 2))); };
+    const shape = () => { $('#coverBox').style.aspectRatio = String(Math.max(4 / 3, Math.min(first.naturalWidth / first.naturalHeight, 2))); frameAll(); };
+    first.complete && first.naturalWidth ? shape() : (first.onload = shape);
+    cTrack.querySelectorAll('img').forEach(im => { if (im !== first) im.onload = () => frame(im); });
     // a small nudge, once per event, so people see there's more to swipe
     clearTimeout(nudgeT);
     if (many) nudgeT = setTimeout(() => {
@@ -154,6 +151,20 @@
       }, 520);
     }, 1400);
   }
+  // Each photo has a subject box (focus: [x0, y0, x1, y1] as fractions, from data.js). Fill the
+  // banner, cropping only outside that box; if the box can't fit when filled, zoom out until it does
+  // and let the dark banner show at the sides (or top and bottom) instead of cutting people off.
+  function frame(im) {
+    const w = im.naturalWidth, h = im.naturalHeight, W = im.parentNode.clientWidth, H = im.parentNode.clientHeight;
+    if (!w || !W) return;
+    const [x0, y0, x1, y1] = (im.dataset.focus || '0,0,1,1').split(',').map(Number);
+    const s = Math.min(Math.max(W / w, H / h), W / ((x1 - x0) * w), H / ((y1 - y0) * h));
+    const dw = w * s, dh = h * s;
+    const place = (box, d, c) => d <= box ? (box - d) / 2 : Math.min(0, Math.max(box - d, box / 2 - c * s));
+    Object.assign(im.style, { width: dw + 'px', height: dh + 'px', left: place(W, dw, (x0 + x1) / 2 * w) + 'px', top: place(H, dh, (y0 + y1) / 2 * h) + 'px' });
+  }
+  const frameAll = () => cTrack.querySelectorAll('img').forEach(frame);
+  addEventListener('resize', () => requestAnimationFrame(frameAll));
   function cSync() {
     const i = cIndex();
     cDots.querySelectorAll('button').forEach((b, j) => b.setAttribute('aria-current', i === j));
@@ -662,32 +673,7 @@
   box.addEventListener('click', e => { if (e.target === box) closeBox(); });
   box.addEventListener('cancel', e => { e.preventDefault(); closeBox(); });
 
-  // ── photos ─────────────────────────────────────────────
-  // A swipeable strip; tap one for the full-screen viewer (swipe, arrows, ←/→).
-  const track = $('#track');
-  function renderPics() {
-    track.innerHTML = EV.photos.map((g, i) => `<button class="tile${g.video ? ' vid' : ''}" data-i="${i}" aria-label="${esc(g.alt || '')}"><img src="${esc(g.video ? g.poster : g.src)}" alt="" loading="lazy" draggable="false">${g.video ? '<span class="play" aria-hidden="true">▶</span>' : ''}</button>`).join('');
-    track.scrollLeft = 0; navState();
-  }
-  const step = dir => track.scrollBy({ left: dir * track.clientWidth * 0.8, behavior: 'smooth' });
-  $('#picList .prev').onclick = () => step(-1); $('#picList .next').onclick = () => step(1);
-  function navState() {
-    $('#picList .prev').disabled = track.scrollLeft < 4;
-    $('#picList .next').disabled = track.scrollLeft + track.clientWidth > track.scrollWidth - 4;
-  }
-  track.addEventListener('scroll', navState, { passive: true }); addEventListener('resize', navState);
-  // mouse drag to swipe; a drag isn't a click
-  let drag = null;
-  track.addEventListener('pointerdown', e => { if (e.pointerType === 'mouse') drag = { x: e.clientX, s: track.scrollLeft, moved: false }; });
-  addEventListener('pointermove', e => {
-    if (!drag) return;
-    const dx = e.clientX - drag.x;
-    if (Math.abs(dx) > 5) { drag.moved = true; track.classList.add('dragging'); }
-    if (drag.moved) track.scrollLeft = drag.s - dx;
-  });
-  addEventListener('pointerup', () => { if (!drag) return; const moved = drag.moved; track.classList.remove('dragging'); setTimeout(() => { drag = null; }, 0); if (moved) track.dataset.justDragged = '1'; setTimeout(() => delete track.dataset.justDragged, 50); });
-  track.addEventListener('click', e => { if (track.dataset.justDragged) return; const t = e.target.closest('.tile'); if (t) openViewer(EV.photos, +t.dataset.i); });
-
+  // ── the full-screen viewer (banner photos, receipts) ──
   const viewer = $('#viewer'), vTrack = $('#vTrack');
   let vItems = [];
   const vIndex = () => Math.round(vTrack.scrollLeft / vTrack.clientWidth);
@@ -721,13 +707,36 @@
     if (e.key === 'ArrowRight') vGo(vIndex() + 1);
   });
 
-  // ── tabs (phones; on a wide screen everything shows) ───
+  // ── layout per event ────────────────────────────────
+  // "sections": the bills fold up above Pay (a short list, say a single restaurant bill).
+  // "tabs": Bills | Pay tabs on a phone (many bills people will want to go through).
+  // Default: tabs from 4 bills up; an event can set `layout`. First visit to an event opens the
+  // bills (expanded, or the Bills tab); later visits land on Pay with the bills folded away.
+  // An event can set `landing: 'pay'` to always land on Pay.
   const tabs = document.querySelectorAll('.tabs [role=tab]');
   function showTab(name) {
     document.body.dataset.tab = name;
     tabs.forEach(b => b.setAttribute('aria-selected', b.dataset.tab === name));
   }
-  tabs.forEach(b => b.addEventListener('click', () => { showTab(b.dataset.tab); requestAnimationFrame(navState); if (b.dataset.tab === 'pay') playTicks(); }));
+  tabs.forEach(b => b.addEventListener('click', () => { showTab(b.dataset.tab); if (b.dataset.tab === 'pay') playTicks(); }));
+  const seenKey = () => 'kambuchia-seen:' + EV.id;
+  const firstVisit = () => { try { return !localStorage.getItem(seenKey()); } catch (e) { return false; } };
+  const markSeen = () => { try { localStorage.setItem(seenKey(), '1'); } catch (e) {} };
+  function setBillsOpen(open) {
+    $('#panel-bills').classList.toggle('open', open);
+    $('#billsHead').setAttribute('aria-expanded', open);
+  }
+  $('#billsHead').addEventListener('click', () => setBillsOpen(!$('#panel-bills').classList.contains('open')));
+  function applyLayout() {
+    const layout = EV.layout || (EV.bills.length >= 4 ? 'tabs' : 'sections');
+    const first = EV.landing !== 'pay' && firstVisit();
+    document.body.dataset.layout = layout;
+    const total = EV.bills.reduce((t, b) => t + billKr(b), 0);
+    $('#billsSum').textContent = `${EV.bills.length} ${EV.bills.length === 1 ? 'bill' : 'bills'} · ${krTxt(total, 0)}`;
+    setBillsOpen(layout === 'tabs' || first);
+    showTab(layout === 'tabs' && first ? 'bills' : 'pay');
+    markSeen();
+  }
 
   // ── show an event (the newest on arrival; the address stays clean) ─
   function show(ev) {
@@ -740,8 +749,8 @@
       return s > 0.5 && s < t.kr - 0.5 ? [{ ...t, kr: s, done: true }, { ...t, kr: t.kr - s, left: true }] : [t];
     });
     pay.forEach(t => { t.m = methodFor(t); });
-    renderHead(); renderPay(); renderBills(); renderPics();
-    showTab('pay'); reapplySplits(); playTicks(); gotPaid();
+    renderHead(); renderPay(); renderBills();
+    applyLayout(); reapplySplits(); playTicks(); gotPaid();
   }
   if (TICKS_ON) {
     setInterval(loadTicks, 20000);

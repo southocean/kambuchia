@@ -48,24 +48,21 @@
   <nav class="events" id="events" aria-label="Events" hidden></nav>
 
   <nav class="tabs" role="tablist">
-    <button role="tab" data-tab="pay" aria-selected="true">Pay</button>
     <button role="tab" data-tab="bills" aria-selected="false">Bills</button>
-    <button role="tab" data-tab="pics" aria-selected="false">Photos</button>
+    <button role="tab" data-tab="pay" aria-selected="true">Pay</button>
   </nav>
 
   <main class="grid">
+    <section class="panel" id="panel-bills" aria-label="Bills">
+      <h2 class="h bills-h">Bills</h2>
+      <button class="bills-head" id="billsHead" aria-expanded="false" aria-controls="billList">
+        <span class="bh-t"><b>Bills</b><small id="billsSum"></small></span><span class="chev" aria-hidden="true"></span>
+      </button>
+      <div class="bills-body"><div id="billList"></div></div>
+    </section>
     <section class="panel" id="panel-pay" aria-label="Pay">
       <h2 class="h">Who pays whom</h2>
       <div id="payList"></div>
-    </section>
-    <section class="panel" id="panel-bills" aria-label="Bills">
-      <h2 class="h">Bills</h2>
-      <div id="billList"></div>
-    </section>
-    <section class="panel" id="panel-pics" aria-label="Photos">
-      <h2 class="h">Photos</h2>
-      <div id="picList"><div class="strip"><div class="track" id="track"></div>
-        <button class="nav prev" aria-label="Previous">‹</button><button class="nav next" aria-label="Next">›</button></div></div>
     </section>
   </main>
 </div>

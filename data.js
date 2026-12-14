@@ -37,6 +37,8 @@ window.TICKS_URL = 'https://script.google.com/macros/s/AKfycbzZdgnpg1CrnSYozOXC5
 // Newest first: the site opens on EVENTS[0].
 // crew: who splits; hub (optional): everyone settles through them; bills.for (optional): who
 // shares that bill (default: the crew); bills.own: the payer's own items, taken off before splitting.
+// photos[].focus: the subject box [x0, y0, x1, y1] (fractions) the banner keeps in view.
+// layout (optional): 'sections' (bills fold above Pay) or 'tabs' (Bills | Pay); default tabs from 4 bills.
 // payments made: { from, to, kr, date, photo }; part of a Swish paid shows as its own paid row. photos[0] is the cover; more go to the gallery.
 const GAME = ['emma', 'dauto', 'huy', 'toan', 'jane', 'tony', 'son', 'nam', 'tracy'];
 window.EVENTS = [
@@ -54,15 +56,16 @@ window.EVENTS = [
     ],
     payments: [],
     photos: [
-      { src: 'media/kujira/1.jpg', thumb: 'media/kujira/1-t.jpg', alt: 'Round the grill' },
-      { video: true, src: 'media/kujira/clip.mp4', poster: 'media/kujira/clip.jpg', alt: 'On the grill' },
-      { src: 'media/kujira/2.jpg', thumb: 'media/kujira/2-t.jpg', alt: 'Grilling' },
-      { src: 'media/kujira/3.jpg', thumb: 'media/kujira/3-t.jpg', alt: 'Sushi' },
-      { src: 'media/kujira/4.jpg', thumb: 'media/kujira/4-t.jpg', alt: 'Santa hat' },
+      { src: 'media/kujira/1.jpg', thumb: 'media/kujira/1-t.jpg', alt: 'Round the grill', focus: [0, .14, 1, .9] },
+      { video: true, src: 'media/kujira/clip.mp4', poster: 'media/kujira/clip.jpg', alt: 'On the grill', focus: [0, .32, 1, .85] },
+      { src: 'media/kujira/2.jpg', thumb: 'media/kujira/2-t.jpg', alt: 'Grilling', focus: [.04, 0, 1, .74] },
+      { src: 'media/kujira/3.jpg', thumb: 'media/kujira/3-t.jpg', alt: 'Sushi', focus: [.12, .06, .86, .8] },
+      { src: 'media/kujira/4.jpg', thumb: 'media/kujira/4-t.jpg', alt: 'Santa hat', focus: [.04, .24, .96, .82] },
     ],
   },
   {
     id: 'activate-hotpot',
+    landing: 'pay', // settled long ago: no first-visit Bills tab
     title: 'Activate Hotpot',
     date: '2026-11-14',
     crew: ['joakim', 'emma', 'dauto', 'huy', 'toan', 'jane', 'tony', 'son', 'nam', 'tracy', 'xuan', 'thu'],
@@ -81,13 +84,13 @@ window.EVENTS = [
       { from: 'nam', to: 'jane', kr: 137, date: '2026-11-17' },
     ],
     photos: [
-      { src: 'media/gallery/1.jpg', thumb: 'media/gallery/1-t.jpg', alt: 'The crew at Activate' },
-      { src: 'media/gallery/2.jpg', thumb: 'media/gallery/2-t.jpg', alt: 'The hotpot spread' },
-      { src: 'media/gallery/3.jpg', thumb: 'media/gallery/3-t.jpg', alt: 'Meat for the hotpot' },
-      { video: true, src: 'media/gallery/v1.mp4', poster: 'media/gallery/v1.jpg', alt: 'Hotpot time' },
-      { video: true, src: 'media/gallery/v2.mp4', poster: 'media/gallery/v2.jpg', alt: 'Karaoke' },
-      { video: true, src: 'media/gallery/v3.mp4', poster: 'media/gallery/v3.jpg', alt: 'More karaoke' },
-      { video: true, src: 'media/gallery/v4.mp4', poster: 'media/gallery/v4.jpg', alt: 'Laughing too hard' },
+      { src: 'media/gallery/1.jpg', thumb: 'media/gallery/1-t.jpg', alt: 'The crew at Activate', focus: [0, .04, 1, 1] },
+      { src: 'media/gallery/2.jpg', thumb: 'media/gallery/2-t.jpg', alt: 'The hotpot spread', focus: [0, .1, 1, .95] },
+      { src: 'media/gallery/3.jpg', thumb: 'media/gallery/3-t.jpg', alt: 'Meat for the hotpot', focus: [0, .32, 1, 1] },
+      { video: true, src: 'media/gallery/v1.mp4', poster: 'media/gallery/v1.jpg', alt: 'Hotpot time', focus: [0, .16, 1, .9] },
+      { video: true, src: 'media/gallery/v2.mp4', poster: 'media/gallery/v2.jpg', alt: 'Karaoke', focus: [0, .36, 1, .92] },
+      { video: true, src: 'media/gallery/v3.mp4', poster: 'media/gallery/v3.jpg', alt: 'More karaoke', focus: [0, .3, 1, .88] },
+      { video: true, src: 'media/gallery/v4.mp4', poster: 'media/gallery/v4.jpg', alt: 'Laughing too hard', focus: [.24, .34, .96, .86] },
     ],
   },
 ];

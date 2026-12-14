@@ -17,3 +17,7 @@ Built on [Bị ốm birthday](https://github.com/southocean/bi-om-birthday).
   own paid row, with the rest left open as a second row.
 - Missing Swish numbers: see [NUMBERS.md](NUMBERS.md).
 - Local preview: `node tools/serve.js` → http://localhost:5180
+- Banner: every photo of an event, swipeable. Give each photo a `focus` box `[x0, y0, x1, y1]`
+  (fractions) around its subject: the banner crops only outside it, and shows dark sides rather than cut people off.
+- Layout per event: a few bills fold up above Pay (`sections`), many bills get Bills | Pay tabs (`tabs`,
+  the default from 4 bills). The first visit opens the bills; later visits land on Pay. `landing: 'pay'` skips that.
