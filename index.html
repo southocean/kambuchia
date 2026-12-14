@@ -20,7 +20,11 @@
 <body>
 <div class="app">
   <header class="hero">
-    <button class="hero-photo" id="coverBtn" aria-label="Open the photo"><img id="cover" src="media/gallery/1.jpg" alt=""></button>
+    <div class="hero-photo" id="coverBox">
+      <div class="cover-track" id="coverTrack"></div>
+      <button class="cover-nav prev" aria-label="Previous photo">‹</button><button class="cover-nav next" aria-label="Next photo">›</button>
+      <div class="cover-dots" id="coverDots" hidden></div>
+    </div>
     <button class="brand" id="brand" type="button" aria-label="KambuChia">
       <svg class="b-bottle" viewBox="0 0 32 32" width="21" height="21" aria-hidden="true">
         <defs>

@@ -108,10 +108,7 @@
 
   // ── the event: cover, title, faces ─────────────────────
   function renderHead() {
-    const cover = EV.photos[0];
-    $('#cover').src = cover.video ? cover.poster : cover.src; $('#cover').alt = cover.alt || EV.title;
-    // the cover keeps its own shape (between 4:3 and wide)
-    $('#cover').onload = () => { const r = $('#cover').naturalWidth / $('#cover').naturalHeight; $('#coverBtn').style.aspectRatio = String(Math.max(4 / 3, Math.min(r, 2))); };
+    renderCover();
     $('#kicker').textContent = [fmtDate(EV.date), EV.where, `${EV.crew.length} of us`].filter(Boolean).join(' · ');
     $('#title').textContent = EV.title;
     document.title = `${EV.title} · KambuChia`;
@@ -129,7 +126,63 @@
     document.querySelector('.tabs').style.setProperty('--n', more ? 3 : 2);
   }
   $('#faces').addEventListener('click', e => { const b = e.target.closest('.face'); if (b) openPay({ to: b.dataset.to }); });
-  $('#coverBtn').addEventListener('click', () => openViewer(EV.photos, 0));
+
+  // ── the banner: every photo and clip of the event, swipeable, with dots ──
+  // The first photo sets the shape (between 4:3 and wide); the rest fill it. A tap opens the viewer.
+  const cTrack = $('#coverTrack'), cDots = $('#coverDots');
+  let nudgeT = 0;
+  const cIndex = () => Math.round(cTrack.scrollLeft / cTrack.clientWidth);
+  const cGo = i => cTrack.scrollTo({ left: Math.max(0, Math.min(EV.photos.length - 1, i)) * cTrack.clientWidth, behavior: 'smooth' });
+  function renderCover() {
+    const ps = EV.photos, many = ps.length > 1;
+    cTrack.innerHTML = ps.map((g, i) => `<button class="cover-slide" data-i="${i}" aria-label="${esc(g.alt || EV.title)}${many ? ` (${i + 1} of ${ps.length})` : ''}">
+      <img src="${esc(g.video ? g.poster : g.src)}" alt="" draggable="false"${i ? ' loading="lazy"' : ''}>${g.video ? '<span class="play" aria-hidden="true">▶</span>' : ''}</button>`).join('');
+    cDots.innerHTML = many ? ps.map((_, i) => `<button data-i="${i}" aria-label="Photo ${i + 1}"></button>`).join('') : '';
+    cDots.hidden = !many; $('#coverBox').classList.toggle('many', many);
+    cTrack.scrollLeft = 0; cSync();
+    const first = cTrack.querySelector('img');
+    first.onload = () => { $('#coverBox').style.aspectRatio = String(Math.max(4 / 3, Math.min(first.naturalWidth / first.naturalHeight, 2))); };
+    // a small nudge, once per event, so people see there's more to swipe
+    clearTimeout(nudgeT);
+    if (many) nudgeT = setTimeout(() => {
+      if (cTrack.scrollLeft > 2 || cTrack.dataset.touched) return;
+      cTrack.classList.add('dragging'); // snapping would pull it straight back
+      cTrack.scrollTo({ left: cTrack.clientWidth * 0.18, behavior: 'smooth' });
+      setTimeout(() => {
+        if (!cTrack.dataset.touched) cTrack.scrollTo({ left: 0, behavior: 'smooth' });
+        setTimeout(() => cTrack.classList.remove('dragging'), 500);
+      }, 520);
+    }, 1400);
+  }
+  function cSync() {
+    const i = cIndex();
+    cDots.querySelectorAll('button').forEach((b, j) => b.setAttribute('aria-current', i === j));
+    $('#coverBox .cover-nav.prev').disabled = i === 0;
+    $('#coverBox .cover-nav.next').disabled = i >= EV.photos.length - 1;
+  }
+  cTrack.addEventListener('scroll', () => requestAnimationFrame(cSync), { passive: true });
+  ['pointerdown', 'touchstart', 'wheel'].forEach(t => cTrack.addEventListener(t, () => { cTrack.dataset.touched = '1'; }, { passive: true }));
+  cDots.addEventListener('click', e => { const b = e.target.closest('button'); if (b) cGo(+b.dataset.i); });
+  $('#coverBox .cover-nav.prev').onclick = () => cGo(cIndex() - 1);
+  $('#coverBox .cover-nav.next').onclick = () => cGo(cIndex() + 1);
+  // mouse drag to swipe; a drag isn't a click
+  let cDrag = null;
+  cTrack.addEventListener('pointerdown', e => { if (e.pointerType === 'mouse') cDrag = { x: e.clientX, s: cTrack.scrollLeft, moved: false }; });
+  addEventListener('pointermove', e => {
+    if (!cDrag) return;
+    const dx = e.clientX - cDrag.x;
+    if (Math.abs(dx) > 5) { cDrag.moved = true; cTrack.classList.add('dragging'); }
+    if (cDrag.moved) cTrack.scrollLeft = cDrag.s - dx;
+  });
+  addEventListener('pointerup', () => {
+    if (!cDrag) return;
+    const moved = cDrag.moved; cDrag = null; cTrack.classList.remove('dragging');
+    if (moved) { cTrack.dataset.justDragged = '1'; setTimeout(() => delete cTrack.dataset.justDragged, 50); cGo(cIndex()); }
+  });
+  cTrack.addEventListener('click', e => {
+    if (cTrack.dataset.justDragged) return;
+    const b = e.target.closest('.cover-slide'); if (b) openViewer(EV.photos, +b.dataset.i);
+  });
   $('#events').addEventListener('click', e => {
     const b = e.target.closest('[data-ev]'); if (!b) return;
     show(EVENTS.find(x => x.id === b.dataset.ev));
