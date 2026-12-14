@@ -483,7 +483,6 @@ label.qr-amt { display: flex; align-items: baseline; justify-content: center; ga
 .what small.own { white-space: normal; }
 .bg-t b { white-space: nowrap; }
 .bill-group.treat { background: linear-gradient(135deg, color-mix(in srgb, var(--gold) 16%, var(--surface)), var(--surface) 60%); border-color: color-mix(in srgb, var(--gold) 45%, var(--line)); }
-.bill-group.treat .bg-sum b { color: var(--gold); }
 
 /* the bills, folded: a header that opens them (sections layout only) */
 .bills-head { display: none; }

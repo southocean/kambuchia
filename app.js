@@ -522,7 +522,6 @@
         <div class="bg-head">
           <span class="stack">${face(g.who[0], 'sm')}</span>
           <span class="bg-t"><b>On ${esc(person(g.who[0]).name)} 🎁</b><small>${esc(g.list.map(b => b.treat).filter(x => typeof x === 'string')[0] || 'A treat')}</small></span>
-          <span class="bg-sum"><b>Free</b><small>for everyone</small></span>
         </div>
         <ul class="bills">${g.list.map(b => `<li>
           ${b.photo ? `<button class="ic rc" data-photo="${esc(b.photo)}" aria-label="Receipt: ${esc(b.what)}"><img src="${esc(b.photo)}" alt="" loading="lazy"></button>` : `<span class="ic" aria-hidden="true">${b.icon || '🎁'}</span>`}
