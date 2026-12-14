@@ -1,0 +1,3 @@
+#!/bin/sh
+# Keep the link preview on the newest event (see tools/og.py).
+python tools/og.py >/dev/null && git add index.html media/og.jpg
