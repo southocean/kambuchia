@@ -109,12 +109,16 @@
   // ── the event: cover, title, faces ─────────────────────
   function renderHead() {
     const cover = EV.photos[0];
-    $('#cover').src = cover.src; $('#cover').alt = cover.alt || EV.title;
+    $('#cover').src = cover.video ? cover.poster : cover.src; $('#cover').alt = cover.alt || EV.title;
+    // the cover keeps its own shape (between 4:3 and wide)
+    $('#cover').onload = () => { const r = $('#cover').naturalWidth / $('#cover').naturalHeight; $('#coverBtn').style.aspectRatio = String(Math.max(4 / 3, Math.min(r, 2))); };
     $('#kicker').textContent = [fmtDate(EV.date), EV.where, `${EV.crew.length} of us`].filter(Boolean).join(' · ');
     $('#title').textContent = EV.title;
     document.title = `${EV.title} · KambuChia`;
     $('#faces').innerHTML = EV.crew.map(id => { const p = person(id); return `<li><button class="face" data-to="${p.id}" style="--pc:${p.color}" aria-label="Pay ${esc(p.name)}">
       <span class="face-img">${face(id)}</span><b>${esc(p.name)}</b></button></li>`; }).join('');
+    // up to 7 faces fit one row on a phone; more wrap in rows of 6
+    $('#faces').style.setProperty('--cols', EV.crew.length <= 7 ? EV.crew.length : 6);
     // other events, newest first; only when there is more than one
     $('#events').hidden = EVENTS.length < 2;
     $('#events').innerHTML = EVENTS.map(e => `<button data-ev="${esc(e.id)}" aria-pressed="${e === EV}">${esc(e.title)}<small>${esc(new Date(e.date + 'T12:00:00').toLocaleDateString('en-GB', { day: 'numeric', month: 'short' }))}</small></button>`).join('');
@@ -466,7 +470,7 @@
   }
   $('#billList').addEventListener('click', e => {
     const b = e.target.closest('.rc'); if (!b) return;
-    const list = EV.bills.filter(x => x.photo).map(x => ({ src: x.photo, alt: x.what }));
+    const list = [...new Set(EV.bills.filter(x => x.photo).map(x => x.photo))].map(src => ({ src, alt: 'Receipt' }));
     openViewer(list, list.findIndex(x => x.src === b.dataset.photo));
   });
 

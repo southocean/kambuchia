@@ -18,6 +18,8 @@ window.PEOPLE = [
   { id: 'son', name: 'Son', color: '#2e8b57', face: 'media/people/son.jpg', photo: 'media/people/full/son.jpg', pay: [{ kind: 'swish', n: 'NTY3NDE3MDA3NjQ=' }] },
   { id: 'xuan', name: 'Spring', color: '#e0457b', face: 'media/people/spring.jpg', photo: 'media/people/full/spring.jpg', pay: [] },
   { id: 'thu', name: 'Autumn', color: '#b0762b', face: 'media/people/autumn.jpg', photo: 'media/people/full/autumn.jpg', pay: [] },
+  { id: 'sonem', name: 'Son Em', color: '#3a7bd5', face: 'media/people/sonem.jpg', photo: 'media/people/full/sonem.jpg', photoPos: '90% 55%', pay: [] },
+  { id: 'tina', name: 'Tina', color: '#c2185b', face: 'media/people/tina.jpg', photo: 'media/kujira/1.jpg', photoPos: '33% 30%', pay: [] },
 ];
 
 // The only people who may send more than one Swish to settle an event (an event can set its own
@@ -38,6 +40,26 @@ window.TICKS_URL = 'https://script.google.com/macros/s/AKfycbzZdgnpg1CrnSYozOXC5
 // payments made: { from, to, kr, date, photo }; part of a Swish paid shows as its own paid row. photos[0] is the cover; more go to the gallery.
 const GAME = ['emma', 'dauto', 'huy', 'toan', 'jane', 'tony', 'son', 'nam', 'tracy'];
 window.EVENTS = [
+  {
+    id: 'kujira-xmas-bbq',
+    title: 'Kujira Xmas BBQ',
+    date: '2026-12-12',
+    where: 'Kujira, Farsta',
+    crew: ['emma', 'tracy', 'tony', 'nam', 'jane', 'sonem', 'tina'],
+    bills: [
+      { by: 'nam', what: 'BBQ buffet', sub: '7 × 299 + 2 colas', icon: '🍖', kr: 2149, photo: 'media/receipts/kujira.jpg' },
+      // the bottle is shared by 5: not Son Em and Tina
+      { by: 'nam', what: 'Ninki-ichi Umeshu', sub: 'The bottle', icon: '🍶', kr: 1090, for: ['emma', 'tracy', 'tony', 'nam', 'jane'], photo: 'media/receipts/kujira.jpg' },
+    ],
+    payments: [],
+    photos: [
+      { src: 'media/kujira/1.jpg', thumb: 'media/kujira/1-t.jpg', alt: 'Round the grill' },
+      { video: true, src: 'media/kujira/clip.mp4', poster: 'media/kujira/clip.jpg', alt: 'On the grill' },
+      { src: 'media/kujira/2.jpg', thumb: 'media/kujira/2-t.jpg', alt: 'Grilling' },
+      { src: 'media/kujira/3.jpg', thumb: 'media/kujira/3-t.jpg', alt: 'Sushi' },
+      { src: 'media/kujira/4.jpg', thumb: 'media/kujira/4-t.jpg', alt: 'Santa hat' },
+    ],
+  },
   {
     id: 'activate-hotpot',
     title: 'Activate Hotpot',
