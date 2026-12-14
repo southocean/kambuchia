@@ -46,10 +46,11 @@ window.EVENTS = [
     date: '2026-12-12',
     where: 'Kujira, Farsta',
     crew: ['emma', 'tracy', 'tony', 'nam', 'jane', 'sonem', 'tina'],
+    couples: [], // Tracy and Tony each pay their own this time
     bills: [
       { by: 'nam', what: 'BBQ buffet', sub: '7 × 299 + 2 colas', icon: '🍖', kr: 2149, photo: 'media/receipts/kujira.jpg' },
-      // the bottle is shared by 5: not Son Em and Tina
-      { by: 'nam', what: 'Ninki-ichi Umeshu', sub: 'The bottle', icon: '🍶', kr: 1090, for: ['emma', 'tracy', 'tony', 'nam', 'jane'], photo: 'media/receipts/kujira.jpg' },
+      // the bottle is on Nam
+      { by: 'nam', what: 'Ninki-ichi Umeshu', sub: 'The bottle', icon: '🍶', kr: 1090, for: ['nam'], treat: 'Merry Christmas! 🎄', photo: 'media/receipts/kujira.jpg' },
     ],
     payments: [],
     photos: [

@@ -456,3 +456,5 @@ label.qr-amt { display: flex; align-items: baseline; justify-content: center; ga
 .hero-photo:focus-visible { outline: 3px solid var(--gold); outline-offset: -3px; }
 .what small.own { white-space: normal; }
 .bg-t b { white-space: nowrap; }
+.bill-group.treat { background: linear-gradient(135deg, color-mix(in srgb, var(--gold) 16%, var(--surface)), var(--surface) 60%); border-color: color-mix(in srgb, var(--gold) 45%, var(--line)); }
+.bill-group.treat .bg-sum b { color: var(--gold); }

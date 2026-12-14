@@ -452,6 +452,20 @@
       const total = g.list.reduce((t, b) => t + billKr(b), 0);
       const out = EV.crew.filter(id => !g.who.includes(id));
       const all = g.who.length === EV.crew.length;
+      // a treat: one person's bill, shared with nobody, so it's free for everyone else
+      const treat = g.who.length === 1 && g.list.every(b => b.by === g.who[0]);
+      if (treat) return `<div class="bill-group treat">
+        <div class="bg-head">
+          <span class="stack">${face(g.who[0], 'sm')}</span>
+          <span class="bg-t"><b>On ${esc(person(g.who[0]).name)} 🎁</b><small>${esc(g.list.map(b => b.treat).filter(x => typeof x === 'string')[0] || 'A treat')}</small></span>
+          <span class="bg-sum"><b>Free</b><small>for everyone</small></span>
+        </div>
+        <ul class="bills">${g.list.map(b => `<li>
+          ${b.photo ? `<button class="ic rc" data-photo="${esc(b.photo)}" aria-label="Receipt: ${esc(b.what)}"><img src="${esc(b.photo)}" alt="" loading="lazy"></button>` : `<span class="ic" aria-hidden="true">${b.icon || '🎁'}</span>`}
+          <span class="what"><b>${esc(b.what)}</b>${b.sub ? `<small>${esc(b.sub)}</small>` : ''}</span>
+          <span class="bamt"><b>${krTxt(billKr(b))}</b></span>
+        </li>`).join('')}</ul>
+      </div>`;
       return `<div class="bill-group">
         <div class="bg-head">
           <span class="stack">${g.who.slice(0, 5).map(id => face(id, 'sm')).join('')}${g.who.length > 5 ? `<span class="av sm more">+${g.who.length - 5}</span>` : ''}</span>
