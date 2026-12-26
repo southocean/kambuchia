@@ -20,7 +20,7 @@
   const fmtDate = iso => new Date(iso + 'T12:00:00').toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'long', year: 'numeric' });
   const QR_ICON = '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M3 3h8v8H3V3Zm2 2v4h4V5H5Zm8-2h8v8h-8V3Zm2 2v4h4V5h-4ZM3 13h8v8H3v-8Zm2 2v4h4v-4H5Zm1-9h2v2H6V6Zm10 0h2v2h-2V6ZM6 16h2v2H6v-2Zm7-3h2v2h-2v-2Zm2 2h2v2h-2v-2Zm2-2h4v2h-2v2h-2v-4Zm-4 4h2v4h-2v-4Zm4 2h4v2h-4v-2Zm2-2h2v2h-2v-2Z"/></svg>';
 
-  let EV, bal, pay;
+  let EV, bal, pay, admin = false;
   // what a bill costs the group: the payer's own items come off first
   const billKr = b => b.kr - (b.own || 0);
   const splitOf = b => b.for && b.for.length ? b.for : EV.crew;
@@ -114,11 +114,11 @@
     document.title = `${EV.title} · KambuChia`;
     $('#faces').innerHTML = EV.crew.map(id => { const p = person(id); return `<li><button class="face" data-to="${p.id}" style="--pc:${p.color}" aria-label="Pay ${esc(p.name)}">
       <span class="face-img">${face(id)}</span><b>${esc(p.name)}</b></button></li>`; }).join('');
-    // up to 7 faces fit one row on a phone; more wrap in rows of 6
-    $('#faces').style.setProperty('--cols', EV.crew.length <= 7 ? EV.crew.length : 6);
-    // other events, newest first; only when there is more than one
-    $('#events').hidden = EVENTS.length < 2;
-    $('#events').innerHTML = EVENTS.map(e => `<button data-ev="${esc(e.id)}" aria-pressed="${e === EV}">${esc(e.title)}<small>${esc(new Date(e.date + 'T12:00:00').toLocaleDateString('en-GB', { day: 'numeric', month: 'short' }))}</small></button>`).join('');
+    // up to 7 faces fit one row on a phone; 8 make two rows of 4; more wrap in rows of 6
+    $('#faces').style.setProperty('--cols', EV.crew.length <= 7 ? EV.crew.length : EV.crew.length === 8 ? 4 : 6);
+    // every event, newest first, and the link to send to this one's guests: admin link only
+    $('#events').hidden = !admin;
+    $('#events').innerHTML = !admin ? '' : `<button data-copy>🔗 Copy guest link</button>` + EVENTS.map(e => `<button data-ev="${esc(e.id)}" aria-pressed="${e === EV}">${esc(e.title)}<small>${esc(new Date(e.date + 'T12:00:00').toLocaleDateString('en-GB', { day: 'numeric', month: 'short' }))}</small></button>`).join('');
   }
   $('#faces').addEventListener('click', e => { const b = e.target.closest('.face'); if (b) openPay({ to: b.dataset.to }); });
 
@@ -195,6 +195,13 @@
     const b = e.target.closest('.cover-slide'); if (b) openViewer(EV.photos, +b.dataset.i);
   });
   $('#events').addEventListener('click', e => {
+    const c = e.target.closest('[data-copy]');
+    if (c) {
+      const url = `${location.origin}${location.pathname}?e=${EV.code}`;
+      const done = t => { c.textContent = t; setTimeout(() => { c.textContent = '🔗 Copy guest link'; }, 1600); };
+      return void (navigator.clipboard ? navigator.clipboard.writeText(url) : Promise.reject())
+        .then(() => done('✓ Copied'), () => prompt('Guest link', url));
+    }
     const b = e.target.closest('[data-ev]'); if (!b) return;
     show(EVENTS.find(x => x.id === b.dataset.ev));
     scrollTo({ top: 0, behavior: 'smooth' });
@@ -751,10 +758,21 @@
     renderHead(); renderPay(); renderBills();
     applyLayout(); reapplySplits(); playTicks(); gotPaid();
   }
-  if (TICKS_ON) {
-    setInterval(loadTicks, 20000);
-    document.addEventListener('visibilitychange', loadTicks);
-  }
-  show(EVENTS.slice().sort((a, b) => b.date.localeCompare(a.date))[0]);
-  loadTicks();
+  // ── which event? ?e=<code> opens that one only; the admin code opens the newest, with the full list ──
+  const sha256 = async t => [...new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(t)))].map(b => b.toString(16).padStart(2, '0')).join('');
+  (async () => {
+    const code = (new URLSearchParams(location.search).get('e') || '').trim().toLowerCase();
+    let ev = code && EVENTS.find(e => e.code === code);
+    if (!ev && code && window.crypto && crypto.subtle && await sha256(code) === window.ADMIN_HASH) {
+      admin = true;
+      ev = EVENTS.slice().sort((a, b) => b.date.localeCompare(a.date))[0];
+    }
+    if (!ev) { document.body.classList.add('locked'); $('#gate').hidden = false; return; }
+    show(ev);
+    if (TICKS_ON) {
+      setInterval(loadTicks, 20000);
+      document.addEventListener('visibilitychange', loadTicks);
+    }
+    loadTicks();
+  })();
 })();

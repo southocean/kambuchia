@@ -34,7 +34,13 @@ window.COUPLES = [['tony', 'tracy'], ['joakim', 'emma'], ['dauto', 'xuan']];
 // (its /exec URL). Empty: no "I've paid" button. The local preview uses tools/serve.js instead.
 window.TICKS_URL = 'https://script.google.com/macros/s/AKfycbzZdgnpg1CrnSYozOXC5LAKYqlBG51KWuRF8_j1Udh-WwGoB_UiHJaMqyK4yGVP2orA/exec';
 
-// Newest first: the site opens on EVENTS[0].
+// Every event has its own link: …/kambuchia/?e=<code>. That link opens only that event, and nothing
+// on the page hints at the others. Without a code the site shows no names or events at all.
+// The admin link (?e=<admin code>) lists every event. Only the SHA-256 of that code is kept here.
+// This keeps groups apart, it is not a lock: this file and the photos are public to anyone who digs.
+window.ADMIN_HASH = '4c30c3b0b6f5fe74e2c0d591ae92fceba757b974a44657b7a713d86bac9e8f36';
+
+// Newest first. code: the end of the event's own link (short name + random letters).
 // crew: who splits; hub (optional): everyone settles through them; bills.for (optional): who
 // shares that bill (default: the crew); bills.own: the payer's own items, taken off before splitting.
 // photos[].focus: the subject box [x0, y0, x1, y1] (fractions) the banner keeps in view.
@@ -44,6 +50,7 @@ const GAME = ['emma', 'dauto', 'huy', 'toan', 'jane', 'tony', 'son', 'nam', 'tra
 window.EVENTS = [
   {
     id: 'kujira-xmas-bbq',
+    code: 'kujira-4ue9vy',
     title: 'Kujira Xmas BBQ',
     date: '2026-12-12',
     where: 'Kujira, Farsta',
@@ -65,6 +72,7 @@ window.EVENTS = [
   },
   {
     id: 'activate-hotpot',
+    code: 'hotpot-xzx23d',
     landing: 'pay', // settled long ago: no first-visit Bills tab
     title: 'Activate Hotpot',
     date: '2026-11-14',

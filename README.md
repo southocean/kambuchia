@@ -21,6 +21,7 @@ Built on [Bị ốm birthday](https://github.com/southocean/bi-om-birthday).
   (fractions) around its subject: the banner crops only outside it, and shows dark sides rather than cut people off.
 - Layout per event: a few bills fold up above Pay (`sections`), many bills get Bills | Pay tabs (`tabs`,
   the default from 4 bills). The first visit opens the bills; later visits land on Pay. `landing: 'pay'` skips that.
-- Link preview: chat apps only read the og tags in index.html, so `tools/og.py` points them at the
-  newest event (title, date, a 1200×630 `media/og.jpg` from its cover). The pre-commit hook runs it:
-  after cloning, `git config core.hooksPath .githooks` once.
+- Links: every event has a `code` in `data.js`; `?e=<code>` opens that event only. The admin link lists all
+  events and has a Copy guest link button. No code: a plain door with no names. The codes keep groups
+  apart; they are not a lock, since `data.js` and the photos are public.
+- Link preview: the same neutral card for every link (`tools/og.py`), so it never names an event.

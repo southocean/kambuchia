@@ -130,7 +130,15 @@ img { display: block; }
 .kicker { margin: 0 0 4px; font-size: 13px; font-weight: 600; letter-spacing: .02em; color: #bfe6dc; }
 .hero h1 { margin: 0; font-size: clamp(34px, 10vw, 72px); line-height: .98; font-weight: 900; letter-spacing: -.03em; }
 
-/* other events */
+/* no event link: a plain door, no names */
+.locked .app > :not(.gate) { display: none; }
+.gate { min-height: 80vh; display: grid; place-content: center; justify-items: center; text-align: center; gap: 10px; padding: 24px; }
+.gate[hidden] { display: none; }
+.gate span { font-size: 54px; line-height: 1; }
+.gate h1 { margin: 0; font-size: 30px; }
+.gate p { margin: 0; max-width: 28ch; color: var(--ink-2); }
+
+/* every event (admin link only) */
 .events { display: flex; gap: 8px; overflow-x: auto; margin: 14px -16px 0; padding: 0 16px 4px; scrollbar-width: none; }
 .events[hidden] { display: none; }
 .events button {
