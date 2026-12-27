@@ -723,7 +723,7 @@
   }
   $('#comicCard').onclick = () => {
     if (!cPages.children.length) cPages.innerHTML = EV.comic.pages.map((p, i) => `<img src="${esc(p.src)}" width="${p.w}" height="${p.h}" alt="Page ${i + 1}. ${esc(p.alt)}"${i > 1 ? ' loading="lazy"' : ''}>`).join('')
-      + '<button class="comic-end" type="button">Back to the bills</button>';
+      + '<button class="comic-end" type="button">Done crying</button>';
     comic.showModal(); comic.scrollTop = 0; comic.focus();
     history.pushState({ comic: 1 }, '');
   };
