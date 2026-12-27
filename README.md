@@ -24,4 +24,5 @@ Built on [Bị ốm birthday](https://github.com/southocean/bi-om-birthday).
 - Links: every event has a `code` in `data.js`; `?e=<code>` opens that event only. The admin link lists all
   events and has a Copy guest link button. No code: a plain door with no names. The codes keep groups
   apart; they are not a lock, since `data.js` and the photos are public.
+- Comic (optional): an event can carry `comic` (title, kicker, thumb, pages); a card under the faces opens it.
 - Link preview: the same neutral card for every link (`tools/og.py`), so it never names an event.

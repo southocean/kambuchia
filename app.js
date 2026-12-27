@@ -713,6 +713,26 @@
     if (e.key === 'ArrowRight') vGo(vIndex() + 1);
   });
 
+  // ── the event's comic: a card under the faces opens the pages, read by scrolling down ──
+  // The phone's back button closes it instead of leaving the site.
+  const comic = $('#comic'), cPages = $('#comicPages');
+  function renderComic() {
+    const c = EV.comic, card = $('#comicCard');
+    card.hidden = !c; cPages.innerHTML = '';
+    if (c) card.innerHTML = `<img src="${esc(c.thumb)}" alt=""><span><small>${esc(c.kicker)}</small><b>${esc(c.title)}</b><i>Read the comic · ${c.pages.length} pages</i></span>`;
+  }
+  $('#comicCard').onclick = () => {
+    if (!cPages.children.length) cPages.innerHTML = EV.comic.pages.map((p, i) => `<img src="${esc(p.src)}" width="${p.w}" height="${p.h}" alt="Page ${i + 1}. ${esc(p.alt)}"${i > 1 ? ' loading="lazy"' : ''}>`).join('')
+      + '<button class="comic-end" type="button">Back to the bills</button>';
+    comic.showModal(); comic.scrollTop = 0; comic.focus();
+    history.pushState({ comic: 1 }, '');
+  };
+  const closeComic = () => { if (history.state && history.state.comic) history.back(); else comic.close(); };
+  addEventListener('popstate', () => { if (comic.open) comic.close(); });
+  $('#comicClose').onclick = closeComic;
+  comic.addEventListener('cancel', e => { e.preventDefault(); closeComic(); });
+  comic.addEventListener('click', e => { if (e.target === comic || e.target.closest('.comic-end')) closeComic(); });
+
   // ── layout per event ────────────────────────────────
   // "sections": the bills fold up above Pay (a short list, say a single restaurant bill).
   // "tabs": Bills | Pay tabs on a phone (many bills people will want to go through).
@@ -755,7 +775,7 @@
       return s > 0.5 && s < t.kr - 0.5 ? [{ ...t, kr: s, done: true }, { ...t, kr: t.kr - s, left: true }] : [t];
     });
     pay.forEach(t => { t.m = methodFor(t); });
-    renderHead(); renderPay(); renderBills();
+    renderHead(); renderComic(); renderPay(); renderBills();
     applyLayout(); reapplySplits(); playTicks(); gotPaid();
   }
   // ── which event? ?e=<code> opens that one only; the admin code opens the newest, with the full list ──

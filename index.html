@@ -65,6 +65,8 @@
     <p>Every get-together has its own link. Open the one you were sent.</p>
   </section>
 
+  <button class="comic-card" id="comicCard" type="button" hidden></button>
+
   <main class="grid">
     <section class="panel" id="panel-bills" aria-label="Bills">
       <h2 class="h bills-h">Bills</h2>
@@ -106,6 +108,11 @@
       <div class="fold paid-fold"><div><button class="qr-paid" id="qrPaid" type="button"></button></div></div>
     </div>
   </div>
+</dialog>
+
+<dialog id="comic" class="comic" aria-label="Comic">
+  <button class="x v-x" id="comicClose" aria-label="Close">✕</button>
+  <div class="comic-pages" id="comicPages"></div>
 </dialog>
 
 <dialog id="viewer" class="viewer" aria-label="Photo">

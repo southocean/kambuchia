@@ -20,6 +20,13 @@ window.PEOPLE = [
   { id: 'thu', name: 'Autumn', color: '#b0762b', face: 'media/people/autumn.jpg', photo: 'media/people/full/autumn.jpg', pay: [] },
   { id: 'sonem', name: 'Son Em', color: '#3a7bd5', face: 'media/people/sonem.jpg', photo: 'media/people/full/sonem.jpg', photoPos: '90% 55%', pay: [] },
   { id: 'tina', name: 'Tina', color: '#c2185b', face: 'media/people/tina.jpg', photo: 'media/kujira/1.jpg', photoPos: '33% 30%', pay: [] },
+  { id: 'khang', name: 'Khang', color: '#b5533c', face: 'media/people/khang.jpg', pay: [] },
+  { id: 'yx', name: 'YX', color: '#7a5af0', face: 'media/people/yx.jpg', pay: [] },
+  { id: 'truc', name: 'Truc', color: '#1f9e89', face: 'media/people/truc.jpg', pay: [{ kind: 'swish', n: 'MDU1MzA0MjY3NjQ=' }] },
+  { id: 'ta', name: 'TA', color: '#d94f8a', face: 'media/people/ta.jpg', pay: [] },
+  { id: 'tien', name: 'Tien', color: '#e08a1e', face: 'media/people/tien.jpg', pay: [] },
+  { id: 'zayn', name: 'Zayn', color: '#0e8fb3', face: 'media/people/zayn.jpg', pay: [] },
+  { id: 'chungho', name: 'Chung Ho', color: '#5d6d7e', face: 'media/people/chungho.jpg', pay: [] },
 ];
 
 // The only people who may send more than one Swish to settle an event (an event can set its own
@@ -40,14 +47,41 @@ window.TICKS_URL = 'https://script.google.com/macros/s/AKfycbzZdgnpg1CrnSYozOXC5
 // This keeps groups apart, it is not a lock: this file and the photos are public to anyone who digs.
 window.ADMIN_HASH = '4c30c3b0b6f5fe74e2c0d591ae92fceba757b974a44657b7a713d86bac9e8f36';
 
-// Newest first. code: the end of the event's own link (short name + random letters).
+// Newest first. code: the end of the event's own link (short name + year).
 // crew: who splits; hub (optional): everyone settles through them; bills.for (optional): who
 // shares that bill (default: the crew); bills.own: the payer's own items, taken off before splitting.
 // photos[].focus: the subject box [x0, y0, x1, y1] (fractions) the banner keeps in view.
 // layout (optional): 'sections' (bills fold above Pay) or 'tabs' (Bills | Pay); default tabs from 4 bills.
+// comic (optional): pages to read, opened from a card under the faces.
 // payments made: { from, to, kr, date, photo }; part of a Swish paid shows as its own paid row. photos[0] is the cover; more go to the gallery.
 const GAME = ['emma', 'dauto', 'huy', 'toan', 'jane', 'tony', 'son', 'nam', 'tracy'];
 window.EVENTS = [
+  {
+    id: 'high-squad', code: 'high-squad-2026', // the "I've paid" ticks hang on it
+    title: 'High Squad',
+    date: '2026-12-20',
+    crew: ['khang', 'yx', 'truc', 'ta', 'tien', 'zayn', 'chungho', 'nam'],
+    // everything split equally over all 8
+    bills: [
+      { by: 'nam', what: 'Lidl', sub: 'Sundbyberg · persimmons & tofu', icon: '🛒', kr: 87.81, photo: 'media/receipts/lidl.jpg' },
+      { by: 'nam', what: 'Thailaan Asian Market', sub: 'Liljeholmstorget · seafood, mushrooms & groceries', icon: '🍄', kr: 346, photo: 'media/receipts/thailaan.jpg' },
+      { by: 'truc', what: 'Mat Dax', icon: '🧾', kr: 640 },
+    ],
+    payments: [],
+    // cover: the ice rink from the comic
+    photos: [{ src: 'media/high-squad/cover.jpg', alt: 'The squad at the ice rink, drawn' }],
+    comic: { title: 'One more pack', kicker: 'A comic for Zayn', thumb: 'media/high-squad/thumb.jpg', pages: [
+      { src: "media/high-squad/1.webp", w: 1416, h: 2365, alt: "Five friends pose for a selfie in the car at night. Zayn looks out at the snow with an unopened card pack in his hands, opens it slowly, wondering what is inside, and the first card is a sunny day in the park." },
+      { src: "media/high-squad/2.webp", w: 1416, h: 3476, alt: "The park shines in Zayn's glasses. He falls through the golden frame of the card, out of the dark car and into the summer, where two friends balance a chocolate cake on his head and then he tells a wild story to four friends over a row of cards numbered 1 to 12 on the picnic sheet." },
+      { src: "media/high-squad/3.webp", w: 1416, h: 2294, alt: "Zayn bends over a golf ball in total concentration while a friend swings a club just over his head, four friends do a silly dance on the lawn, Zayn sits under huge white wings with the sun behind him, slides the last card out of a pack while everyone holds their breath, and is caught crouching alone with his cards." },
+      { src: "media/high-squad/4.webp", w: 1416, h: 2379, alt: "Zayn alone at the open window under a burning sunset. A friend tips his head to crack his neck and he bites a hidden french fry: CRUNCH. A shy rose in the kitchen, and a mouse dancing for a silent snowman and cat." },
+      { src: "media/high-squad/5.webp", w: 1416, h: 2719, alt: "The friends under the lights at the ice rink at blue hour, Zayn losing his balance on skates with both arms in the air, and everyone sprinting for the old Christmas tram with a bag full of skates, Zayn's hand almost in the hand of the friend on the step." },
+      { src: "media/high-squad/6.webp", w: 1416, h: 3455, alt: "Four friends in flight suits strike kung fu poses in deadly earnest, then the whole row sits behind the glass, suddenly nervous, Zayn flies high in the wind tunnel, and then drifts face first into the glass wall while the instructor pulls him back by the ankle." },
+      { src: "media/high-squad/7.webp", w: 1416, h: 2719, alt: "Six friends hold their presents over the Christmas table, two of them jump for joy behind Zayn, who has just lost the game and hides his face, and then they all squeeze into a silly selfie." },
+      { src: "media/high-squad/8.webp", w: 1416, h: 2733, alt: "The Christmas selfie is only a card again, held in two hands in the dark car. Zayn sits with all the cards in his lap while the others sleep. Then the car door opens at the airport." },
+      { src: "media/high-squad/9.webp", w: 1416, h: 2549, alt: "The friends pose under the airport sign, wave as Zayn walks through the gates, and alone in his plane seat he looks down at a card with the whole squad on it, a tear leaving his eye." }
+] },
+  },
   {
     id: 'kujira-xmas-bbq',
     code: 'kujira-2026',
