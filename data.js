@@ -76,7 +76,7 @@ window.EVENTS = [
     payments: [],
     // cover: the ice rink from the comic
     photos: [{ src: 'media/high-squad/cover.jpg', alt: 'The squad at the ice rink, drawn' }],
-    comic: { title: 'One more pack', share: 'high-squad-2026-comic/', kicker: 'A comic for Zayn', thumb: 'media/high-squad/thumb.jpg', pages: [
+    comic: { title: 'One more pack', share: 'high-squad-2026-comic/', thumb: 'media/high-squad/thumb.jpg', pages: [
       { src: "media/high-squad/1.webp", w: 1416, h: 2365, alt: "Five friends pose for a selfie in the car at night. Zayn looks out at the snow with an unopened card pack in his hands, opens it slowly, wondering what is inside, and the first card is a sunny day in the park." },
       { src: "media/high-squad/2.webp", w: 1416, h: 3476, alt: "The park shines in Zayn's glasses. He falls through the golden frame of the card, out of the dark car and into the summer, where two friends balance a chocolate cake on his head and then he tells a wild story to four friends over a row of cards numbered 1 to 12 on the picnic sheet." },
       { src: "media/high-squad/3.webp", w: 1416, h: 2294, alt: "Zayn bends over a golf ball in total concentration while a friend swings a club just over his head, four friends do a silly dance on the lawn, Zayn sits under huge white wings with the sun behind him, slides the last card out of a pack while everyone holds their breath, and is caught crouching alone with his cards." },

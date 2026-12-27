@@ -715,7 +715,7 @@
   function renderComic() {
     const c = EV.comic, card = $('#comicCard');
     card.hidden = !c; cPages.innerHTML = '';
-    if (c) card.innerHTML = `<img src="${esc(c.thumb)}" alt=""><span><small>${esc(c.kicker)}</small><b>${esc(c.title)}</b><i>Read the comic · ${c.pages.length} pages</i></span>`;
+    if (c) card.innerHTML = `<img src="${esc(c.thumb)}" alt=""><span><b>${esc(c.title)}</b><i>Read the comic · ${c.pages.length} pages</i></span>`;
   }
   const comicPages = c => c.pages.map((p, i) => `<img src="${esc(p.src)}" width="${p.w}" height="${p.h}" alt="Page ${i + 1}. ${esc(p.alt)}"${i > 1 ? ' loading="lazy"' : ''}>`).join('');
   // Share: the phone's own share panel (copy link, chat and social apps); where there is none, copies the link.
