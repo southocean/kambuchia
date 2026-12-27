@@ -524,7 +524,9 @@ body[data-layout="sections"] #panel-bills { margin-bottom: 14px; }
 .comic-pages { width: min(100%, 760px); margin: 0 auto; padding-bottom: env(safe-area-inset-bottom); }
 .comic-pages img { display: block; width: 100%; height: auto; margin-bottom: 14px; }
 .comic .v-x { position: fixed; background: rgba(11, 16, 28, .72); }
-.comic-end { display: block; margin: 22px auto 34px; padding: 13px 26px; border: 0; border-radius: 999px; background: var(--gold); color: #1c2421; font-weight: 800; font-size: 15px; cursor: pointer; }
+.comic-foot { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; padding: 14px 16px 34px; }
+.comic-foot button { padding: 13px 26px; border: 0; border-radius: 999px; background: var(--gold); color: #1c2421; font-weight: 800; font-size: 15px; cursor: pointer; }
+.comic-foot .comic-end { background: rgba(255, 255, 255, .14); color: #fff; }
 /* ?e=<code>-comic: the comic and nothing else */
 .comic-only { background: #0b101c; }
 .comic-only .app { display: none; }

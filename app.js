@@ -718,17 +718,31 @@
     if (c) card.innerHTML = `<img src="${esc(c.thumb)}" alt=""><span><small>${esc(c.kicker)}</small><b>${esc(c.title)}</b><i>Read the comic · ${c.pages.length} pages</i></span>`;
   }
   const comicPages = c => c.pages.map((p, i) => `<img src="${esc(p.src)}" width="${p.w}" height="${p.h}" alt="Page ${i + 1}. ${esc(p.alt)}"${i > 1 ? ' loading="lazy"' : ''}>`).join('');
+  // Share: the phone's own share panel (copy link, chat and social apps); where there is none, copies the link.
+  // c.share is a small page with the comic's own preview card, which sends people on to ?e=<code>-comic.
+  const shareBtn = '<button class="comic-share" type="button">Share the comic</button>';
+  async function shareComic(c, b) {
+    const url = new URL(c.share, location.origin + location.pathname).href;
+    if (navigator.share) {
+      try { return await navigator.share({ title: c.title, url }); }
+      catch (e) { if (e.name === 'AbortError') return; }
+    }
+    try { await navigator.clipboard.writeText(url); } catch (e) { return void prompt('Link to the comic', url); }
+    b.textContent = '✓ Link copied';
+    setTimeout(() => { b.textContent = 'Share the comic'; }, 1800);
+  }
   // ?e=<code>-comic: the pages alone, with no way through to the bills
   function showComicOnly(c) {
     document.title = c.title;
     document.body.classList.add('comic-only');
     const m = document.createElement('main');
-    m.className = 'comic-pages'; m.innerHTML = `<h1 class="sr">${esc(c.title)}</h1>` + comicPages(c);
+    m.className = 'comic-pages'; m.innerHTML = `<h1 class="sr">${esc(c.title)}</h1>` + comicPages(c) + `<div class="comic-foot">${shareBtn}</div>`;
+    m.addEventListener('click', e => { const b = e.target.closest('.comic-share'); if (b) shareComic(c, b); });
     document.body.prepend(m);
   }
   $('#comicCard').onclick = () => {
     if (!cPages.children.length) cPages.innerHTML = comicPages(EV.comic)
-      + '<button class="comic-end" type="button">Done crying</button>';
+      + `<div class="comic-foot">${shareBtn}<button class="comic-end" type="button">Done crying</button></div>`;
     comic.showModal(); comic.scrollTop = 0; comic.focus();
     history.pushState({ comic: 1 }, '');
   };
@@ -736,6 +750,7 @@
   addEventListener('popstate', () => { if (comic.open) comic.close(); });
   $('#comicClose').onclick = closeComic;
   comic.addEventListener('cancel', e => { e.preventDefault(); closeComic(); });
+  cPages.addEventListener('click', e => { const b = e.target.closest('.comic-share'); if (b) shareComic(EV.comic, b); });
   comic.addEventListener('click', e => { if (e.target === comic || e.target.closest('.comic-end')) closeComic(); });
 
   // ── layout per event ────────────────────────────────

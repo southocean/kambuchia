@@ -55,7 +55,8 @@ window.ADMIN_HASH = '4c30c3b0b6f5fe74e2c0d591ae92fceba757b974a44657b7a713d86bac9
 // shares that bill (default: the crew); bills.own: the payer's own items, taken off before splitting.
 // photos[].focus: the subject box [x0, y0, x1, y1] (fractions) the banner keeps in view.
 // layout (optional): 'sections' (bills fold above Pay) or 'tabs' (Bills | Pay); default tabs from 4 bills.
-// comic (optional): pages to read, opened from a card under the faces.
+// comic (optional): pages to read, opened from a card under the faces. share: a folder whose index.html
+// holds the comic's own preview card for chat apps and sends people on to ?e=<code>-comic.
 // payTo (optional): { who: 'whom' }, to choose who someone's one Swish goes to.
 // payments made: { from, to, kr, date, photo }; part of a Swish paid shows as its own paid row. photos[0] is the cover; more go to the gallery.
 const GAME = ['emma', 'dauto', 'huy', 'toan', 'jane', 'tony', 'son', 'nam', 'tracy'];
@@ -75,7 +76,7 @@ window.EVENTS = [
     payments: [],
     // cover: the ice rink from the comic
     photos: [{ src: 'media/high-squad/cover.jpg', alt: 'The squad at the ice rink, drawn' }],
-    comic: { title: 'One more pack', kicker: 'A comic for Zayn', thumb: 'media/high-squad/thumb.jpg', pages: [
+    comic: { title: 'One more pack', share: 'high-squad-2026-comic/', kicker: 'A comic for Zayn', thumb: 'media/high-squad/thumb.jpg', pages: [
       { src: "media/high-squad/1.webp", w: 1416, h: 2365, alt: "Five friends pose for a selfie in the car at night. Zayn looks out at the snow with an unopened card pack in his hands, opens it slowly, wondering what is inside, and the first card is a sunny day in the park." },
       { src: "media/high-squad/2.webp", w: 1416, h: 3476, alt: "The park shines in Zayn's glasses. He falls through the golden frame of the card, out of the dark car and into the summer, where two friends balance a chocolate cake on his head and then he tells a wild story to four friends over a row of cards numbered 1 to 12 on the picnic sheet." },
       { src: "media/high-squad/3.webp", w: 1416, h: 2294, alt: "Zayn bends over a golf ball in total concentration while a friend swings a club just over his head, four friends do a silly dance on the lawn, Zayn sits under huge white wings with the sun behind him, slides the last card out of a pack while everyone holds their breath, and is caught crouching alone with his cards." },
