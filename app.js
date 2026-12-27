@@ -99,12 +99,8 @@
     out.pay.sort((a, b) => (late(a) - late(b)) || (out.bal[b.to] - out.bal[a.to]) || (b.kr - a.kr));
     return out;
   }
-  const hasSwish = id => person(id).pay.some(m => m.kind === 'swish');
-  // the method a payment opens on: Swish when the payer has it, otherwise the recipient's bank
-  const methodFor = t => {
-    const methods = person(t.to).pay, bank = methods.findIndex(m => m.kind === 'bank');
-    return !hasSwish(t.from) && bank >= 0 ? bank : Math.max(0, methods.findIndex(m => m.kind === 'swish'));
-  };
+  // the method a payment opens on: Swish when the recipient has it; a bank account is the second tab
+  const methodFor = t => Math.max(0, person(t.to).pay.findIndex(m => m.kind === 'swish'));
 
   // ── the event: cover, title, faces ─────────────────────
   function renderHead() {

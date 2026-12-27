@@ -6,7 +6,7 @@
 // Everyone who has ever been to a KambuChia event. face: a square photo (none → initials); photo: the full picture shown when you tap them;
 // photoPos (optional): which part of it to keep when a phone crops it to fit (CSS object-position).
 window.PEOPLE = [
-  { id: 'nam', name: 'Nam', color: '#2f7de1', face: 'media/people/nam.jpg', photo: 'media/gallery/1.jpg', pay: [{ kind: 'swish', n: 'MjU4NTQ2NTI3NjQ=' }] },
+  { id: 'nam', name: 'Nam', color: '#2f7de1', face: 'media/people/nam.jpg', photo: 'media/gallery/1.jpg', pay: [{ kind: 'swish', n: 'MjU4NTQ2NTI3NjQ=' }, { kind: 'bank', bank: 'Vietcombank', bin: '970436', acct: 'MDg3NTIzNDYwMQ==', holder: 'NGUYEN HAI NAM' }] },
   { id: 'tracy', name: 'Tracy', color: '#1f9e89', face: 'media/people/tracy.jpg', photo: 'media/people/full/tracy.jpg', photoPos: '50% 0%', pay: [{ kind: 'swish', n: 'MzMxNjE1MDM3NjQ=' }] },
   { id: 'jane', name: 'Jane', color: '#e08a1e', face: 'media/people/jane.jpg', photo: 'media/people/full/jane.jpg', pay: [{ kind: 'swish', n: 'NjI4ODg1MjY3NjQ=' }] },
   { id: 'emma', name: 'Emma', color: '#d94f8a', face: 'media/people/emma.jpg', photo: 'media/people/full/emma.jpg', pay: [{ kind: 'swish', n: 'MzIzMTQ1NTY3NjQ=' }] },
@@ -28,6 +28,9 @@ window.PEOPLE = [
   { id: 'zayn', name: 'Zayn', color: '#0e8fb3', face: 'media/people/zayn.jpg', pay: [] },
   { id: 'chungho', name: 'Chung Ho', color: '#5d6d7e', face: 'media/people/chungho.jpg', pay: [] },
 ];
+
+// SEK to VND for the Vietnamese bank option, 27 Dec 2026 (open.er-api.com). Rounded to 1,000 dong.
+window.FX = { vndPerSek: 2475 };
 
 // The only people who may send more than one Swish to settle an event (an event can set its own
 // `squarers`). Everyone else sends at most one, and is never asked to pass money on.
