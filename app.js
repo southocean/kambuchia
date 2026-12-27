@@ -717,8 +717,17 @@
     card.hidden = !c; cPages.innerHTML = '';
     if (c) card.innerHTML = `<img src="${esc(c.thumb)}" alt=""><span><small>${esc(c.kicker)}</small><b>${esc(c.title)}</b><i>Read the comic · ${c.pages.length} pages</i></span>`;
   }
+  const comicPages = c => c.pages.map((p, i) => `<img src="${esc(p.src)}" width="${p.w}" height="${p.h}" alt="Page ${i + 1}. ${esc(p.alt)}"${i > 1 ? ' loading="lazy"' : ''}>`).join('');
+  // ?e=<code>-comic: the pages alone, with no way through to the bills
+  function showComicOnly(c) {
+    document.title = c.title;
+    document.body.classList.add('comic-only');
+    const m = document.createElement('main');
+    m.className = 'comic-pages'; m.innerHTML = `<h1 class="sr">${esc(c.title)}</h1>` + comicPages(c);
+    document.body.prepend(m);
+  }
   $('#comicCard').onclick = () => {
-    if (!cPages.children.length) cPages.innerHTML = EV.comic.pages.map((p, i) => `<img src="${esc(p.src)}" width="${p.w}" height="${p.h}" alt="Page ${i + 1}. ${esc(p.alt)}"${i > 1 ? ' loading="lazy"' : ''}>`).join('')
+    if (!cPages.children.length) cPages.innerHTML = comicPages(EV.comic)
       + '<button class="comic-end" type="button">Done crying</button>';
     comic.showModal(); comic.scrollTop = 0; comic.focus();
     history.pushState({ comic: 1 }, '');
@@ -778,6 +787,8 @@
   const sha256 = async t => [...new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(t)))].map(b => b.toString(16).padStart(2, '0')).join('');
   (async () => {
     const code = (new URLSearchParams(location.search).get('e') || '').trim().toLowerCase();
+    const only = EVENTS.find(e => e.comic && e.code + '-comic' === code);
+    if (only) return showComicOnly(only.comic);
     let ev = code && EVENTS.find(e => e.code === code);
     if (!ev && code && window.crypto && crypto.subtle && await sha256(code) === window.ADMIN_HASH) {
       admin = true;
