@@ -720,7 +720,7 @@
   const comicPages = c => c.pages.map((p, i) => `<img src="${esc(p.src)}" width="${p.w}" height="${p.h}" alt="Page ${i + 1}. ${esc(p.alt)}"${i > 1 ? ' loading="lazy"' : ''}>`).join('');
   // Share: the phone's own share panel (copy link, chat and social apps); where there is none, copies the link.
   // c.share is a small page with the comic's own preview card, which sends people on to ?e=<code>-comic.
-  const shareBtn = '<button class="comic-share" type="button">Share the comic</button>';
+  const shareBtn = '<button class="comic-share" type="button">Share</button>';
   async function shareComic(c, b) {
     const url = new URL(c.share, location.origin + location.pathname).href;
     if (navigator.share) {
@@ -729,7 +729,7 @@
     }
     try { await navigator.clipboard.writeText(url); } catch (e) { return void prompt('Link to the comic', url); }
     b.textContent = '✓ Link copied';
-    setTimeout(() => { b.textContent = 'Share the comic'; }, 1800);
+    setTimeout(() => { b.textContent = 'Share'; }, 1800);
   }
   // ?e=<code>-comic: the pages alone, with no way through to the bills
   function showComicOnly(c) {
