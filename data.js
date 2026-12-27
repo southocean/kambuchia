@@ -56,6 +56,7 @@ window.ADMIN_HASH = '4c30c3b0b6f5fe74e2c0d591ae92fceba757b974a44657b7a713d86bac9
 // photos[].focus: the subject box [x0, y0, x1, y1] (fractions) the banner keeps in view.
 // layout (optional): 'sections' (bills fold above Pay) or 'tabs' (Bills | Pay); default tabs from 4 bills.
 // comic (optional): pages to read, opened from a card under the faces.
+// payTo (optional): { who: 'whom' }, to choose who someone's one Swish goes to.
 // payments made: { from, to, kr, date, photo }; part of a Swish paid shows as its own paid row. photos[0] is the cover; more go to the gallery.
 const GAME = ['emma', 'dauto', 'huy', 'toan', 'jane', 'tony', 'son', 'nam', 'tracy'];
 window.EVENTS = [
@@ -64,6 +65,7 @@ window.EVENTS = [
     title: 'High Squad',
     date: '2026-12-20',
     crew: ['khang', 'yx', 'truc', 'ta', 'tien', 'zayn', 'chungho', 'nam'],
+    payTo: { zayn: 'nam', chungho: 'truc' }, // Nam's choice; same amounts either way
     // everything split equally over all 8
     bills: [
       { by: 'nam', what: 'Lidl', sub: 'Sundbyberg · persimmons & tofu', icon: '🛒', kr: 87.81, photo: 'media/receipts/lidl.jpg' },

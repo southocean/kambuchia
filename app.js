@@ -48,7 +48,7 @@
     }
     // Everyone else sends at most ONE Swish and never passes money on; only the squarers (Nam, Tracy,
     // Jane, Emma by default) may send more. A one-Swish debt goes to someone it fits whole (an exact
-    // match first, else the tightest fit), and only a squarer may be tipped past what they're owed.
+    // match first, else the tightest fit; an event's `payTo` can name the person instead), and only a squarer may be tipped past what they're owed.
     // Then the squarers who were tipped over pay out what's still owed.
     const sq = new Set((EV.squarers || window.SQUARERS || []).filter(id => EV.crew.includes(id)));
     // Couples first: one partner (a squarer if there is one, else whoever is owed more) carries the
@@ -69,7 +69,7 @@
     once.forEach(x => {
       const kr = -x.v, open = Object.keys(rem).filter(id => rem[id] > 0);
       const fits = open.filter(id => rem[id] >= kr).sort((a, b) => rem[a] - rem[b]);
-      const to = fits.find(id => rem[id] === kr) || fits[0]
+      const to = (EV.payTo || {})[x.id] || fits.find(id => rem[id] === kr) || fits[0]
         || [...open].sort((a, b) => (sq.has(b) - sq.has(a)) || (rem[b] - rem[a]))[0];
       out.pay.push({ from: x.id, to, kr });
       rem[to] -= kr;
