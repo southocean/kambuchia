@@ -50,7 +50,7 @@ const GAME = ['emma', 'dauto', 'huy', 'toan', 'jane', 'tony', 'son', 'nam', 'tra
 window.EVENTS = [
   {
     id: 'kujira-xmas-bbq',
-    code: 'kujira-4ue9vy',
+    code: 'kujira-2026',
     title: 'Kujira Xmas BBQ',
     date: '2026-12-12',
     where: 'Kujira, Farsta',
@@ -72,7 +72,7 @@ window.EVENTS = [
   },
   {
     id: 'activate-hotpot',
-    code: 'hotpot-xzx23d',
+    code: 'hotpot-2026',
     landing: 'pay', // settled long ago: no first-visit Bills tab
     title: 'Activate Hotpot',
     date: '2026-11-14',
