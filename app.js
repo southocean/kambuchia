@@ -742,7 +742,7 @@
   }
   $('#comicCard').onclick = () => {
     if (!cPages.children.length) cPages.innerHTML = comicPages(EV.comic)
-      + `<div class="comic-foot">${shareBtn}<button class="comic-end" type="button">Done crying</button></div>`;
+      + `<div class="comic-foot"><button class="comic-end" type="button">Done crying</button>${shareBtn}</div>`;
     comic.showModal(); comic.scrollTop = 0; comic.focus();
     history.pushState({ comic: 1 }, '');
   };
